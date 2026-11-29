@@ -1,0 +1,12 @@
+/* Fixed editorial font families, including rich HTML pasted from office/web sources.
+   Keep the native block/inline markup and semantic formatting intact. */
+.investigation-content p,.investigation-content li,.investigation-content h1,.investigation-content h2,.investigation-content h4,.investigation-content blockquote,
+.editor-styles-wrapper p,.editor-styles-wrapper li,.editor-styles-wrapper h1,.editor-styles-wrapper h2,.editor-styles-wrapper h4,.editor-styles-wrapper blockquote{font-family:Georgia,"Times New Roman",serif!important}
+.investigation-content h3,.investigation-content table,.investigation-content th,.investigation-content td,.investigation-content figcaption,.investigation-content cite,.investigation-content .wp-block-file,
+.editor-styles-wrapper h3,.editor-styles-wrapper table,.editor-styles-wrapper th,.editor-styles-wrapper td,.editor-styles-wrapper figcaption,.editor-styles-wrapper cite,.editor-styles-wrapper .wp-block-file{font-family:Arial,"Helvetica Neue",sans-serif!important}
+.investigation-content :is(span,a,strong,b,em,i,font),.editor-styles-wrapper :is(span,a,strong,b,em,i,font){font-family:inherit!important}
+.investigation-content :is(span,font)[style*="font-size" i],.investigation-content font[size],.editor-styles-wrapper :is(span,font)[style*="font-size" i],.editor-styles-wrapper font[size]{font-size:inherit!important}
+.investigation-content th,.investigation-content td,.editor-styles-wrapper th,.editor-styles-wrapper td{border:1px solid #a0a79c!important}
+.investigation-content tbody tr:nth-child(even),.editor-styles-wrapper tbody tr:nth-child(even){background:#ecebe5}
+.offside-private-preview-notice{font:13px/1.7 Arial,sans-serif;border-bottom:2px solid #963c30;padding-top:18px;padding-bottom:18px;color:#424a42}
+.design-demo-story .investigation-content>p:first-child{font-family:Arial,"Helvetica Neue",sans-serif!important}

@@ -1,0 +1,80 @@
+name: offside-demo
+
+x-app: &app
+  image: offside-demo:local
+  build:
+    context: .
+    dockerfile: container/Dockerfile
+
+services:
+  init-secrets:
+    <<: *app
+    entrypoint: ["php", "/opt/offside/container/init-secrets.php"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - app-secret:/run/offside-app
+      - root-secret:/run/offside-root
+
+  database:
+    image: mariadb:11.4.14@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    environment:
+      MARIADB_DATABASE: offside_demo
+      MARIADB_USER: offside_demo
+      MARIADB_PASSWORD_FILE: /run/offside-app/password
+      MARIADB_ROOT_PASSWORD_FILE: /run/offside-root/password
+    volumes:
+      - database:/var/lib/mysql
+      - app-secret:/run/offside-app:ro
+      - root-secret:/run/offside-root:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  app:
+    <<: *app
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+      database:
+        condition: service_healthy
+    environment:
+      OFFSIDE_CONTAINER_DEMO: "1"
+      OFFSIDE_DEMO_ORIGIN: "http://127.0.0.1:${OFFSIDE_PORT:-8080}"
+    ports:
+      - "127.0.0.1:${OFFSIDE_PORT:-8080}:${OFFSIDE_PORT:-8080}"
+    volumes:
+      - app-data:/opt/offside/.local
+      - app-secret:/run/offside-app:ro
+    networks: [backend, web]
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "php", "/opt/offside/container/healthcheck.php"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 600s
+
+volumes:
+  database:
+  app-data:
+  app-secret:
+  root-secret:
+
+networks:
+  backend:
+    internal: true
+  web:

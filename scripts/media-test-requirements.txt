@@ -1,0 +1,4 @@
+-r media-requirements.txt
+reportlab==5.1.0
+pypdf==7.0.1
+charset-normalizer==3.5.2

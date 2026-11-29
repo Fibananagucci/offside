@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Offside protected image canvas diagnostic</title><body>
+<h1>Protected image canvas diagnostic</h1><p id="status">Waiting</p><img id="source" alt="Synthetic image"><canvas id="canvas"></canvas><img id="blob" alt="Generated crop preview">
+<script>
+const status=document.getElementById('status');const image=document.getElementById('source');
+const url=new URL(new URLSearchParams(location.search).get('image'),location.origin);
+if(url.origin!==location.origin||!url.pathname.startsWith('/wp-content/uploads/')){throw Error('Only a local uploads image is accepted');}
+image.crossOrigin='anonymous';
+image.onload=()=>{try{const canvas=document.getElementById('canvas');canvas.width=200;canvas.height=120;canvas.getContext('2d').drawImage(image,0,0,200,120);canvas.toDataURL();status.textContent='SOURCE_LOADED_CANVAS_READABLE';canvas.toBlob(blob=>{if(!blob){status.textContent+=' BLOB_NULL';return;}status.textContent+=' BLOB_CREATED';const target=document.getElementById('blob');target.onload=()=>status.textContent+=' BLOB_IMAGE_LOADED';target.onerror=()=>status.textContent+=' BLOB_IMAGE_ERROR';target.src=URL.createObjectURL(blob);});}catch(error){status.textContent='CANVAS_ERROR '+error.name+': '+error.message;}};
+image.onerror=()=>status.textContent='SOURCE_IMAGE_ERROR';image.src=url.href;
+</script></body></html>

@@ -1,0 +1,25 @@
+name: Docker demo acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose
+        run: docker compose config --quiet
+      - name: Build and install fresh demo
+        run: docker compose up --build -d --wait --wait-timeout 900
+      - name: HTTP, roles, media and voluntary MFA acceptance
+        run: docker compose exec -T app php scripts/verify-demo.php
+      - name: Restart without reimport
+        run: |
+          docker compose down
+          docker compose up -d --wait --wait-timeout 180
+          docker compose exec -T app php container/healthcheck.php
+      - name: Remove this disposable CI demo
+        if: always()
+        run: docker compose down -v --remove-orphans

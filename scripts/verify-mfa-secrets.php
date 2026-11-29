@@ -1,0 +1,9 @@
+<?php
+if(PHP_SAPI!=='cli'){exit(1);}define('WP_ADMIN',true);require __DIR__.'/load-local-wordpress.php';
+if(!defined('WP2FA_ENCRYPT_KEY')){throw new RuntimeException('Effective local MFA provider key must be available.');}
+$secrets=array(WP2FA_ENCRYPT_KEY);$root=dirname(__DIR__);$all=json_decode(file_get_contents($root.'/.local/mfa/fixtures.json'),true);
+foreach($all as $account){$secrets[]=$account['password'];if(!empty($account['seed'])){$secrets[]=$account['seed'];}foreach($account['backup_codes']??array()as $code){$secrets[]=$code;}}
+if(is_file($root.'/.local/mfa/test-admin-recovery.json')){$data=json_decode(file_get_contents($root.'/.local/mfa/test-admin-recovery.json'),true);$secrets=array_merge($secrets,$data['unused_test_codes']??array());}
+$secrets=array_unique(array_filter($secrets,fn($s)=>is_string($s)&&strlen($s)>=8));$pipes=array();$p=proc_open(array('git','-C',$root,'ls-files','--cached','--others','--exclude-standard','-z'),array(0=>array('pipe','r'),1=>array('pipe','w'),2=>array('pipe','w')),$pipes,null,null,array('bypass_shell'=>true));fclose($pipes[0]);$paths=explode("\0",stream_get_contents($pipes[1]));fclose($pipes[1]);fclose($pipes[2]);if(proc_close($p)){throw new RuntimeException('Cannot enumerate Git candidates.');}$count=0;
+foreach(array_unique($paths)as $path){if(!$path||!is_file($root.'/'.$path)){continue;}$body=file_get_contents($root.'/'.$path);foreach($secrets as $secret){if(str_contains($body,$secret)){throw new RuntimeException('MFA secret found in Git candidate: '.$path);}}++$count;}
+file_put_contents($root.'/.local/mfa/secret-verification.json',wp_json_encode(array('status'=>'passed','candidate_files'=>$count,'secret_values'=>count($secrets),'secrets_found'=>0),JSON_PRETTY_PRINT));echo 'PASS: MFA seed/password/encryption/recovery secrets absent from '.$count.' Git candidates.'."\n";

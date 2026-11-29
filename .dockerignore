@@ -1,0 +1,27 @@
+# Allowlist: never send .local, Git history, credentials or laptop backups to Docker.
+**
+!container/
+!container/**
+!scripts/
+!scripts/*.php
+!scripts/media-requirements.txt
+!config/
+!config/polylang-package.json
+!demo/
+!demo/data.json
+!demo/manifest.json
+!demo/assets/
+!demo/assets/*.webp
+!demo/assets/*.pdf
+!wp-content/
+!wp-content/plugins/
+!wp-content/plugins/offside-core/
+!wp-content/plugins/offside-core/**
+!wp-content/themes/
+!wp-content/themes/offside/
+!wp-content/themes/offside/**
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/*.key
+**/wp-config.php

@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "path": "data.json",
+      "sha256": "25aecc15c173ba0f2e3e19f10b061aba73f0d33fbf4474b2777103e859de652c",
+      "bytes": 207779
+    },
+    {
+      "path": "assets/1899-offside-demo-lane-17-record-uk.pdf",
+      "sha256": "6bbf47fa2135edb301c4f057c2d5916197d1af7e3b9ce900e0fa4a30323c72d7",
+      "bytes": 45474
+    },
+    {
+      "path": "assets/1900-offside-demo-lane-17-record-en.pdf",
+      "sha256": "bc4ed7c68cfc3e2b450e032c7a390073878043bcaa9f751c3913f46a46c5a464",
+      "bytes": 38863
+    },
+    {
+      "path": "assets/277-offside-design-hero-stadium-uk.webp",
+      "sha256": "a1262dee7dfcee8f29efa2ccf5670d0abad7771a3192df9a724bd125eff8e343",
+      "bytes": 280500
+    },
+    {
+      "path": "assets/278-offside-design-documents-uk.webp",
+      "sha256": "474836cf53a220f0e961ee41883b6737f1b9c81554ca5d069ab2d5840169cd83",
+      "bytes": 212442
+    },
+    {
+      "path": "assets/279-offside-design-architecture-uk.webp",
+      "sha256": "6b4994fbdd086eb2a94133b37cb738f787e93f655a7ca87a110ad90676098800",
+      "bytes": 265566
+    },
+    {
+      "path": "assets/280-offside-design-source-register-uk.pdf",
+      "sha256": "bdc54c9f80e4fad9a8db680a976b2487ac1396b2d91a8fc10ac0622b8e33002d",
+      "bytes": 921
+    },
+    {
+      "path": "assets/281-offside-design-hero-stadium-en.webp",
+      "sha256": "a1262dee7dfcee8f29efa2ccf5670d0abad7771a3192df9a724bd125eff8e343",
+      "bytes": 280500
+    },
+    {
+      "path": "assets/282-offside-design-documents-en.webp",
+      "sha256": "474836cf53a220f0e961ee41883b6737f1b9c81554ca5d069ab2d5840169cd83",
+      "bytes": 212442
+    },
+    {
+      "path": "assets/283-offside-design-architecture-en.webp",
+      "sha256": "6b4994fbdd086eb2a94133b37cb738f787e93f655a7ca87a110ad90676098800",
+      "bytes": 265566
+    },
+    {
+      "path": "assets/284-offside-design-source-register-en.pdf",
+      "sha256": "bdc54c9f80e4fad9a8db680a976b2487ac1396b2d91a8fc10ac0622b8e33002d",
+      "bytes": 921
+    }
+  ],
+  "format": "offside-demo-v1"
+}

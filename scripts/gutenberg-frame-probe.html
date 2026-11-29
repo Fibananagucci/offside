@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offside local frame diagnostic</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:900px;margin:30px auto;padding:20px}iframe{display:block;width:100%;height:160px;border:2px solid #963c30;margin:12px 0 28px}code{background:#eee}h1{font-size:28px}</style></head>
+<body><h1>Offside local frame diagnostic</h1><p>No WordPress, theme, plugins, roles, credentials or remote resources are loaded here.</p>
+<p id="direct">DIRECT_DOCUMENT_OK</p>
+<h2>srcdoc control</h2><p id="srcdoc-status">Waiting for srcdoc frame</p><iframe id="srcdoc-frame" title="Srcdoc control"></iframe>
+<h2>Blob document used by the Gutenberg canvas</h2><p id="blob-status">Waiting for blob frame</p><iframe id="blob-frame" title="Blob control"></iframe>
+<script>
+(function(){
+  function markup(marker,label){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+label+'</title></head><body style="background:#ecebe5;color:#1b201d;font:20px/1.6 Georgia,serif;padding:10px"><h3>'+marker+'</h3><p contenteditable="true" role="textbox" aria-label="'+label+'">Edit this synthetic paragraph visually.</p></body></html>';}
+  function status(id,frame){try{document.getElementById(id).textContent='Loaded: '+frame.contentDocument.body.innerText.trim();}catch(error){document.getElementById(id).textContent='Frame onload, document unavailable: '+error.name;}}
+  const srcdoc=document.getElementById('srcdoc-frame');
+  srcdoc.onload=function(){status('srcdoc-status',srcdoc);};
+  srcdoc.srcdoc=markup('SRCDOC_FRAME_OK','Srcdoc paragraph');
+  const blob=document.getElementById('blob-frame');
+  blob.onload=function(){status('blob-status',blob);};
+  blob.src=URL.createObjectURL(new Blob([markup('BLOB_FRAME_OK','Blob paragraph')],{type:'text/html'}));
+})();
+</script></body></html>

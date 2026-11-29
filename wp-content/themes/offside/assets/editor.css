@@ -1,0 +1,18 @@
+.editor-styles-wrapper{background:#f5f4ef;color:#1b201d;font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.8;padding:24px}
+.editor-styles-wrapper .wp-block{max-width:740px}.editor-styles-wrapper .wp-block[data-align=wide]{max-width:1100px}.editor-styles-wrapper .wp-block[data-align=full]{max-width:none}
+.editor-styles-wrapper .editor-post-title__input{font:400 48px/1.12 Georgia,"Times New Roman",serif;letter-spacing:-1.2px}
+.editor-styles-wrapper h2{font:400 35px/1.22 Georgia,"Times New Roman",serif;letter-spacing:-.6px;margin-top:1.9em;margin-bottom:.75em}
+.editor-styles-wrapper h3{font:600 19px/1.4 Arial,sans-serif;margin-top:1.8em}
+.editor-styles-wrapper a{color:#963c30;text-underline-offset:.2em}
+.editor-styles-wrapper p{margin-bottom:1.45em}.editor-styles-wrapper li+li{margin-top:.55em}
+.editor-styles-wrapper blockquote{border-left:2px solid #963c30;margin:38px 0;padding:5px 0 5px 26px;font-size:24px;line-height:1.6}
+.editor-styles-wrapper .wp-block-pullquote{border-top:1px solid #1b201d;border-bottom:1px solid #d4d6ce;text-align:left;padding:24px 10px}
+.editor-styles-wrapper .wp-block-pullquote blockquote{border:0;margin:0;padding:0;font-size:30px;line-height:1.45}
+.editor-styles-wrapper cite,.editor-styles-wrapper figcaption{font:11px/1.7 Arial,sans-serif;color:#626760}
+.editor-styles-wrapper .wp-block-table table{font:13px/1.6 Arial,sans-serif;border-collapse:collapse;width:100%}
+.editor-styles-wrapper .wp-block-table th,.editor-styles-wrapper .wp-block-table td{padding:14px 16px;border:1px solid #d4d6ce}
+.editor-styles-wrapper .wp-block-table th{background:#ecebe5;text-align:left}
+.editor-styles-wrapper .wp-block-file{border:1px solid #d4d6ce;padding:22px;font:14px/1.7 Arial,sans-serif}
+.editor-styles-wrapper .wp-block-file__button,.editor-styles-wrapper .wp-element-button{border-radius:0;background:#1b201d;color:#f5f4ef;font:11px/1.7 Arial,sans-serif;padding:10px 15px}
+.editor-styles-wrapper .wp-block-separator{color:#d4d6ce}
+@media(max-width:680px){.editor-styles-wrapper{font-size:18px;padding:16px}.editor-styles-wrapper h2{font-size:29px}}

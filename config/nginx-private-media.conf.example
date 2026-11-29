@@ -1,0 +1,12 @@
+# Merge into the HTTPS server block. Example only; not tested on hosting.
+# WordPress installed at /; preserve original REQUEST_URI in FastCGI parameters.
+# Place before generic static-asset locations; never alias private storage.
+location = /wp-content/uploads {
+    rewrite ^ /index.php last;
+}
+location ^~ /wp-content/uploads/ {
+    rewrite ^ /index.php last;
+}
+# Existing PHP-FPM /index.php handler and normal WordPress routing still required.
+# Disable proxy/FastCGI/CDN caching for /wp-content/uploads/, /wp-admin/,
+# authenticated requests and private REST responses. Do not ignore no-store.

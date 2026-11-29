@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "layout": {"contentSize": "740px", "wideSize": "1100px"},
+    "color": {
+      "custom": false, "customGradient": false, "defaultGradients": false, "defaultPalette": false,
+      "palette": [
+        {"slug": "ink", "name": "Ink / Текст", "color": "#1b201d"},
+        {"slug": "paper", "name": "Paper / Тло", "color": "#f5f4ef"},
+        {"slug": "accent", "name": "Offside accent / Акцент", "color": "#963c30"},
+        {"slug": "muted", "name": "Muted / Другорядне", "color": "#626760"},
+        {"slug": "surface", "name": "Surface / Виділення", "color": "#ecebe5"}
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "fontFamilies": [
+        {"slug": "editorial", "name": "Editorial Serif", "fontFamily": "Georgia, 'Times New Roman', serif"},
+        {"slug": "interface", "name": "Interface Sans", "fontFamily": "Arial, 'Helvetica Neue', sans-serif"}
+      ],
+      "fontSizes": [
+        {"slug": "small", "name": "Caption", "size": "13px"},
+        {"slug": "medium", "name": "Body", "size": "20px"},
+        {"slug": "large", "name": "Quote", "size": "26px"},
+        {"slug": "x-large", "name": "Heading", "size": "35px"}
+      ]
+    },
+    "spacing": {"units": ["px", "rem", "%"], "customSpacingSize": false}
+  }
+}

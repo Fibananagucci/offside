@@ -1,0 +1,6 @@
+# Merge ABOVE WordPress's generated -f/-d rules in the document-root .htaccess.
+# Apache 2.4 + mod_rewrite + AllowOverride FileInfo. Example; hosting untested.
+RewriteEngine On
+RewriteRule ^wp-content/uploads(?:/.*)?$ index.php [END,NC]
+# Files must physically live outside DocumentRoot; no Alias or symlink to them.
+# Preserve REQUEST_URI; disable server/CDN caching for controlled media and CMS.

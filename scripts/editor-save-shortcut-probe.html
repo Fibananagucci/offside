@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Offside shortcut iframe regression</title>
+<script src="/wp-content/plugins/offside-core/assets/editor-save-shortcut.js?ver=0.5.1"></script>
+<h1>Keyboard interception probe — not Gutenberg acceptance</h1>
+<p>Only a counter is saved here. No WordPress content is read or written.</p>
+<label>Main field <input aria-label="Main field"></label>
+<button id="reload">Reload canvas document</button><button id="replace">Replace canvas</button><button id="leave">Remove editor binding</button>
+<div id="canvas"></div><pre id="result"></pre>
+<script>
+let saves=0,generation=0,last=null;const watched=new WeakSet();const output=document.querySelector('#result');
+function render(){output.textContent=JSON.stringify({saves,generation,last},null,2);}
+function watch(doc,label){if(!doc||watched.has(doc)){return;}watched.add(doc);doc.defaultView.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){setTimeout(()=>{last={document:label,key:e.key,code:e.code,trusted:e.isTrusted,defaultPrevented:e.defaultPrevented};render();},0);}},true);}
+function source(){return '<!doctype html><html><body><label>Frame paragraph <textarea aria-label="Frame paragraph">SYNTHETIC PARAGRAPH '+generation+'</textarea></label></body></html>';}
+function create(){generation++;const f=document.createElement('iframe');f.name='editor-canvas';f.title='Editor canvas probe';f.style.cssText='display:block;width:90%;height:220px';f.addEventListener('load',()=>{watch(f.contentDocument,'iframe');render();});f.srcdoc=source();document.querySelector('#canvas').replaceChildren(f);watch(f.contentDocument,'iframe');return f;}
+watch(document,'main');let frame=create();const cleanup=offsideBindSaveShortcut(document,()=>{saves++;render();});
+document.querySelector('#reload').onclick=()=>{generation++;frame.srcdoc=source();};
+document.querySelector('#replace').onclick=()=>{frame=create();};
+document.querySelector('#leave').onclick=()=>{cleanup();output.textContent='Binding removed. Browser shortcuts are unchanged.';};render();
+</script></html>

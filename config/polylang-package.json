@@ -1,0 +1,14 @@
+{
+  "slug": "polylang",
+  "version": "3.9.2",
+  "previous_version": "3.9.1",
+  "url": "https://downloads.wordpress.org/plugin/polylang.3.9.2.zip",
+  "checksums_url": "https://downloads.wordpress.org/plugin-checksums/polylang/3.9.2.json",
+  "sha256": "90d695711f642efd942d9b7ce25698827b7332a7b26222dfd21719c300e5f9cb",
+  "files": 544,
+  "license": "GPL-3.0-or-later",
+  "requires_wordpress": "6.8",
+  "requires_php": "7.4",
+  "official_api_tested_wordpress": "7.1.4",
+  "checked_on": "2026-11-18"
+}

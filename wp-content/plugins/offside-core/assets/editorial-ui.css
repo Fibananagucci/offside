@@ -1,0 +1,10 @@
+/* Native publish controls cannot represent Offside's separate approval/apply steps.
+   Server capabilities and workflow guards continue to enforce every operation. */
+body.offside-editorial-editor .editor-post-publish-button,
+body.offside-editorial-editor .editor-post-publish-panel__toggle,
+body.offside-editorial-editor .editor-post-save-draft,
+body.offside-editorial-editor .editor-layout__toggle-publish-panel,
+body.offside-editorial-editor .editor-post-saved-state{display:none!important}
+.offside-editor-toolbar{display:flex;gap:10px;align-items:center;margin-inline:8px;font:12px/1.4 Arial,sans-serif}
+.offside-editor-toolbar .offside-stage{max-width:240px}
+@media(max-width:780px){.offside-editor-toolbar .offside-stage{display:none}}
